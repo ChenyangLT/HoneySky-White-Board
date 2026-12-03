@@ -2,6 +2,20 @@
 
 本文件记录对外发布版本的主要变化。详细交付信息见 `docs/delivery-report.md` 与 `docs/release/` 下的历史报告。
 
+## v1.2.9（2026-12-03）
+
+- 版本与安装身份：1.2.9（AssemblyVersion / FileVersion / InformationalVersion 均为 1.2.9，Inno VersionInfoVersion 取 1.2.9.0）；MSI 新 ProductCode {D5876FC3-A057-4E89-A03C-99CBACFDB3C3}，UpgradeCode {B7D41E2A-9C33-4F6B-8E21-5A0C3D9F6B14} 与 Inno AppId 不变；最低系统 Windows 10 1709（build 16299）不变。
+- 依据：《HoneySky 大屏卡顿架构调查报告》（2026-12-03，对象 v1.2.8；16 项风险、7 项高）——修「书写之外」的卡顿：周期性 UI 线程重活、视图变化全量重建、伴随窗口合成开销。
+- 自动保存搬离界面线程：`AutoSaveService.SaveNowAsync` 原来在 UI 线程做 msgpack/gzip/SHA256/ZIP；现在 UI 线程只 `document.CloneShallowPages()` 取快照，`HswbPackage.Write`、哈希、`RecoveryService.WriteEncoded` 全部 `Task.Run`，完成回 UI 线程抛事件；`_saving` 闸与 `LastSavedUtc/Path` 语义不变。
+- 图片资源复用：`AssetImageProvider` 新增按「路径 + 长度 + 写入时间」失效的编码字节缓存（`ConcurrentDictionary`，上限 96 MB），自动保存不再每次重读重哈希截图与导入图。
+- 倒计时/时钟窗：`CountdownControl` 进度条改 `ScaleTransform.ScaleX`（亚像素变化跳过），ticker 降 `DispatcherPriority.Background`；`ClockControl` ticker 同样降优先级；`ClockWindow.xaml` 卡片阴影 BlurRadius 24→12、ShadowDepth 5→4、Opacity 0.20→0.18（分层窗每次内容变化都会整窗重合成）。
+- 相机：`CameraService.HighestResolutionCandidates` 收窄为 1080p/1600×900/720p（4K 每帧 33 MB 持续制造 LOH）；像素缓冲改 `ArrayPool<byte>.Shared.Rent`，`CameraFrame` 实现 `IDisposable`（`Pooled` + 防重复归还）；`PodiumWindow.ShowFrame` 在 `Process` 之后 `finally` 归还帧，`AiWindow` 取景预览复用同一个 `WriteableBitmap` 并在两处抓拍后归还。
+- 讲台：`TargetFps` 30→20，`VideoImage` 缩放改 `LowQuality`（静态图仍 HighQuality），缩略图改 `RefreshMinimapFromFrame()` 10 Hz 节流。
+- 书写路径：`CanvasHost.OverlayWorldBounds` 对钢笔/马克笔只取「新增笔迹段 ∪ 上一帧覆盖层」（`StrokeTailBounds`，最多回看 64 点）；`ContinueMoveSelection` 改用 `GridSpatialIndex.Update` 增量更新索引；`SetBackgroundAnimationFrame` 不再 `_contentRevision++`，只让光栅缓存失效；`RecordFrameStats`/`FlushStrokeStats` 与 `BrandSweepText.SuspendAnimations/ResumeAnimations` 成对挂起品牌扫光；`EndErase` 差集改 `HashSet`。
+- 缩略图：`MainWindow.RefreshThumbnails` 改 async——UI 线程 `page.Clone()` 快照，`Task.Run` 离屏渲染后回 UI 线程套用，`_thumbnailRendering` 闸 + 期间新增脏页再排一次。
+- 测试：修掉 `PodiumAlbumStoreTests.Load_RestoresPhotosFromDisk` 的时间炸弹（写死 2026-11-02 + 30 天保留期）；新增 `tests/HoneySky.UiTests/xunit.runner.json` 串行跑集合，`ClockCountdownWheelClickTests` 点击前 `SetForegroundWindow` 并允许「这一次没送到」的重试（「一次点击跳多档」「抖动被当成拖动」仍直接失败）。
+- 冻结与验证（2026-12-03）：sln Debug 0 警告 0 错误；HoneySky.Tests 1364/1364；HoneySky.UiTests 70/70（连续 3 轮全量稳定）；构建 / Verify-Release / 升级测试 / 发布 / 线上校验见 docs/release/v1.2.9-*.log 与 docs/release/delivery-report-v1.2.9.md。
+
 ## v1.2.8（2026-11-20）
 
 - 版本与安装身份：1.2.8（三段版本，AssemblyVersion / FileVersion / InformationalVersion 均为 1.2.8，Inno VersionInfoVersion 取 1.2.8.0）；MSI 新 ProductCode {8A6B54FD-022A-46D1-B23B-99C4B94D9B69}，UpgradeCode {B7D41E2A-9C33-4F6B-8E21-5A0C3D9F6B14} 与 Inno AppId 不变；最低系统 Windows 10 1709（build 16299）不变。

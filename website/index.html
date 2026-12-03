@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>HoneySky White Board — 写在无边的画布上</title>
-<meta name="description" content="HoneySky White Board 是为 Windows 打造的桌面白板：压感书写、尺规作图、时钟与倒计时独立窗口、浮动 Dock、文件导入背景、AI 讲台与 AI 助手。v1.2.8 让书写更跟手：每帧只重贴并上传真正变化的矩形，4K 屏内部按 1920×1080 渲染再放大，每笔耗时写进日志；倒计时滚轮的上下箭头也修好了。免费下载。" />
+<meta name="description" content="HoneySky White Board 是为 Windows 打造的桌面白板：压感书写、尺规作图、时钟与倒计时独立窗口、浮动 Dock、文件导入背景、AI 讲台与 AI 助手。v1.2.9 让大屏更稳：自动保存搬离界面线程、图片只编码一次、拖动不再重算索引、页面动画与书写解耦、长笔迹只传新增的一段，讲台与倒计时窗也不再抢资源。免费下载。" />
 <meta name="theme-color" content="#ffffff" />
 <meta property="og:title" content="HoneySky White Board" />
 <meta property="og:description" content="一支笔，一块无边的白板，和一个随时待命的 AI。" />
@@ -43,14 +43,14 @@
   <section class="hero">
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="wrap hero__inner">
-      <p class="hero__eyebrow" data-i18n="hero.eyebrow">Windows 桌面白板 · v1.2.8</p>
+      <p class="hero__eyebrow" data-i18n="hero.eyebrow">Windows 桌面白板 · v1.2.9</p>
       <h1 class="hero__title" data-i18n="hero.product">HoneySky White Board</h1>
       <p class="hero__tagline" data-i18n="hero.tagline">写在无边的画布上。</p>
       <p class="hero__lead" data-i18n="hero.lead">一支笔，一块无边的白板，和一个随时待命的 AI。为 Windows 打造，压感书写与全部工具都在本地运行。</p>
       <div class="hero__cta">
         <a class="btn btn--primary btn--lg" href="#download">
           <span data-i18n="hero.cta1">下载 Windows 版</span>
-          <span class="btn__meta">v1.2.8</span>
+          <span class="btn__meta">v1.2.9</span>
         </a>
         <a class="btn btn--ghost btn--lg" href="#features" data-i18n="hero.cta2">查看功能</a>
       </div>
@@ -175,46 +175,46 @@
     </section>
   </section>
 
-  <!-- ================= v1.2.8 书写更跟手 ================= -->
+  <!-- ================= v1.2.9 大屏更稳 ================= -->
   <section class="section section--light" id="whats-new">
     <div class="wrap">
       <header class="section__head section__head--left reveal">
-        <p class="kicker kicker--honey"><span data-i18n="f6.kicker">v1.2.8 书写更跟手</span><span class="badge" data-i18n="common.new">新</span></p>
-        <h2 class="display display--sm" data-i18n="f6.title">少画一点，少传一点。</h2>
-        <p class="sub" data-i18n="f6.lead">这一版按白板书写卡顿诊断报告的结论改渲染路径：每帧只重贴并上传真正变化的矩形，4K 屏内部按 1920×1080 渲染再交给窗口放大，每笔的耗时写进日志；同时修好了倒计时滚轮上下箭头点不动的问题。</p>
+        <p class="kicker kicker--honey"><span data-i18n="f6.kicker">v1.2.9 大屏更稳</span><span class="badge" data-i18n="common.new">新</span></p>
+        <h2 class="display display--sm" data-i18n="f6.title">不写字的时候，也别偷偷卡一下。</h2>
+        <p class="sub" data-i18n="f6.lead">这一版依据大屏卡顿架构调查报告，修的是「书写之外」的卡顿：自动保存搬离界面线程，讲台与摄像头不再抢带宽，拖动选择与页面动画不再每帧重建索引，倒计时与时钟窗也不再整窗重绘。</p>
       </header>
       <div class="cards">
         <article class="card reveal">
-          <h3 data-i18n="n1.title">只上传变化的矩形</h3>
-          <p data-i18n="n1.body">每帧不再整幅重贴并上传 31.64 MiB，只处理笔迹、选中框这类覆盖层变化的区域，其余像素直接来自视口缓存。</p>
+          <h3 data-i18n="n1.title">自动保存搬离界面线程</h3>
+          <p data-i18n="n1.body">每 30 秒的自动保存原来在界面线程上序列化整份文档：压缩、算哈希、组包全在那儿排队。现在界面线程只做一次对象快照，其余交给后台线程，写完再回界面线程报状态。</p>
         </article>
         <article class="card reveal">
-          <h3 data-i18n="n2.title">4K 自动降采样</h3>
-          <p data-i18n="n2.body">物理像素超过 400 万（例如 4K 面板）时，内部按约 207 万像素（1920×1080）渲染再由窗口放大，像素处理量降到 1/4；笔迹坐标与导出图片不受影响。</p>
+          <h3 data-i18n="n2.title">图片只编码一次</h3>
+          <p data-i18n="n2.body">截图与导入的图片按「路径 + 大小 + 修改时间」缓存已编码字节，自动保存不再每次重读文件、重算哈希。</p>
         </article>
         <article class="card reveal">
-          <h3 data-i18n="n3.title">放大滤镜更省</h3>
-          <p data-i18n="n3.body">降采样放大改用双线性滤镜，省掉整幅高质量缩放开销，画面观感差异肉眼不可见。</p>
+          <h3 data-i18n="n3.title">拖动不再重算索引</h3>
+          <p data-i18n="n3.body">拖动选中内容时，原来每移动一个点就把空间索引整份重建；现在只更新被移动对象的格子记录，几百页的板书拖动也不掉帧。</p>
         </article>
         <article class="card reveal">
-          <h3 data-i18n="n4.title">每笔耗时写进日志</h3>
-          <p data-i18n="n4.body">每次写完（含橡皮擦）都往 app.log 记一条：点数、时长、平均/最大帧、整幅与局部上传次数、渲染缩放、画布尺寸、每点 CPU——卡顿时有据可查。</p>
+          <h3 data-i18n="n4.title">播放动画时写字不卡</h3>
+          <p data-i18n="n4.body">页面动画原来每一帧都推进内容版本，等于每帧重建索引、废掉视口缓存；现在动画帧只失效光栅缓存，书写帧照常走缓存。</p>
         </article>
         <article class="card reveal">
-          <h3 data-i18n="n5.title">倒计时箭头修好了</h3>
-          <p data-i18n="n5.body">上下箭头点不动的原因找到了：滚轮列抢走了鼠标捕获。现在点箭头就交给按钮，点两次就加两档。</p>
+          <h3 data-i18n="n5.title">长笔迹只传新增的一段</h3>
+          <p data-i18n="n5.body">钢笔与马克笔连续落点时，脏矩形只取「新增笔迹段 ∪ 上一帧覆盖层」，不再把整条笔迹的包围盒整块重贴重传。</p>
         </article>
         <article class="card reveal">
-          <h3 data-i18n="n6.title">拖动还是老手感</h3>
-          <p data-i18n="n6.body">修复只拦命中箭头的按下；在数值上拖动依旧每 18 DIP 一档，滚轮与键盘方向键也照旧。</p>
+          <h3 data-i18n="n6.title">讲台与摄像头更省</h3>
+          <p data-i18n="n6.body">摄像头采集上限收到 1080p，帧缓冲池化复用、用完即还；讲台降到 20 fps、缩放改双线性、缩略图 10 Hz 节流——8 GB 的教学机不再被 4K 帧压垮。</p>
         </article>
         <article class="card reveal">
-          <h3 data-i18n="n7.title">升级不用迁移</h3>
-          <p data-i18n="n7.body">设置、数据目录、文档格式与文件关联都没有变，MSI 升级码不变，1.0.0–1.2.8 可以直接覆盖安装。</p>
+          <h3 data-i18n="n7.title">倒计时不再整窗重绘</h3>
+          <p data-i18n="n7.body">进度条改走渲染变换，亚像素变化不再触发布局；时钟窗阴影模糊半径减半——分层窗口每 100 毫秒重新合成一整窗的成本降下来。</p>
         </article>
         <article class="card reveal">
-          <h3 data-i18n="n8.title">用真实鼠标测的回归</h3>
-          <p data-i18n="n8.body">新增 4 个脏矩形单元测试与 3 个真实鼠标点击的界面测试——走系统输入队列而不是合成点击，修复前它们就是红的。</p>
+          <h3 data-i18n="n8.title">会主动让路的细节</h3>
+          <p data-i18n="n8.body">落笔期间工具栏的品牌扫光自动暂停，抬笔后恢复；页面栏缩略图改到后台渲染；橡皮擦收尾的集合差集从 O(n²) 降到 O(n)。</p>
         </article>
       </div>
       <div class="duo duo--v125 reveal">
@@ -227,7 +227,7 @@
           <figcaption class="shot__cap" data-i18n="f6.cap2">关于页 · 品牌与 GitHub 入口</figcaption>
         </figure>
       </div>
-      <p class="sub new-history" data-i18n="f6.history">v1.2.7.2 的讲台画面、AI 抽屉自适应、设置更新页与配置导入导出都还在。</p>
+      <p class="sub new-history" data-i18n="f6.history">v1.2.8 的脏矩形上传、4K 像素预算与书写性能日志都还在。</p>
     </div>
   </section>
 
@@ -261,21 +261,21 @@
         <article class="dl-card dl-card--featured reveal">
           <p class="dl-card__tag" data-i18n="dl.tag1">推荐</p>
           <h3 data-i18n="dl.c1.title">安装包（EXE）</h3>
-          <p class="dl-card__file"><code>HoneySkyWhiteBoard-1.2.8-win-x64-setup.exe</code></p>
+          <p class="dl-card__file"><code>HoneySkyWhiteBoard-1.2.9-win-x64-setup.exe</code></p>
           <p class="dl-card__body" data-i18n="dl.c1.body">双击安装，自动创建桌面快捷方式与 .hswb 文件关联，可在系统设置里卸载。</p>
           <a class="btn btn--primary btn--block" href="https://github.com/ChenyangLT/HoneySky-White-Board/releases/latest" rel="noopener" data-i18n="dl.get">前往 GitHub Releases</a>
         </article>
         <article class="dl-card reveal">
           <p class="dl-card__tag dl-card__tag--muted" data-i18n="dl.tag2">批量部署</p>
           <h3 data-i18n="dl.c2.title">安装包（MSI）</h3>
-          <p class="dl-card__file"><code>HoneySkyWhiteBoard-1.2.8-win-x64.msi</code></p>
+          <p class="dl-card__file"><code>HoneySkyWhiteBoard-1.2.9-win-x64.msi</code></p>
           <p class="dl-card__body" data-i18n="dl.c2.body">适合组策略、Intune 等企业分发，支持静默安装与标准卸载。</p>
           <a class="btn btn--ghost btn--block" href="https://github.com/ChenyangLT/HoneySky-White-Board/releases/latest" rel="noopener" data-i18n="dl.get">前往 GitHub Releases</a>
         </article>
         <article class="dl-card reveal">
           <p class="dl-card__tag dl-card__tag--muted" data-i18n="dl.tag3">免安装</p>
           <h3 data-i18n="dl.c3.title">绿色版（ZIP）</h3>
-          <p class="dl-card__file"><code>HoneySkyWhiteBoard-1.2.8-win-x64-portable.zip</code></p>
+          <p class="dl-card__file"><code>HoneySkyWhiteBoard-1.2.9-win-x64-portable.zip</code></p>
           <p class="dl-card__body" data-i18n="dl.c3.body">解压即用，不写注册表；数据默认保存在本地应用数据目录，可随包携带。</p>
           <a class="btn btn--ghost btn--block" href="https://github.com/ChenyangLT/HoneySky-White-Board/releases/latest" rel="noopener" data-i18n="dl.get">前往 GitHub Releases</a>
         </article>
@@ -323,7 +323,7 @@
       <span>HoneySky White Board</span>
     </div>
     <p class="footer__meta">
-      <span data-i18n="foot.version">版本 1.2.8</span>
+      <span data-i18n="foot.version">版本 1.2.9</span>
       <span aria-hidden="true">·</span>
       <span data-i18n="foot.copy">© 2026 Chen_yang_LT</span>
       <span aria-hidden="true">·</span>
